@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fredoka:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  
+  --color-pastel-pink: #FFD1DC;
+  --color-pastel-blue: #B2E2F2;
+  --color-pastel-yellow: #FFF9C4;
+  --color-pastel-purple: #E1BEE7;
+  --color-cake-primary: #FF85A2;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FFF5F7] text-slate-800 font-sans;
+  }
+}
+
+@layer components {
+  .cute-card {
+    @apply bg-white rounded-[2rem] border-4 border-white shadow-[0_8px_0_0_rgba(0,0,0,0.05)] transition-all duration-300;
+  }
+  
+  .cute-card:hover {
+    @apply -translate-y-1 shadow-[0_12px_0_0_rgba(0,0,0,0.05)];
+  }
+
+  .btn-3d {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-display font-bold text-white rounded-full transition-all duration-200 active:translate-y-1 active:shadow-none shadow-[0_6px_0_0_rgba(0,0,0,0.2)];
+  }
+
+  .btn-pink {
+    @apply bg-cake-primary hover:bg-[#FF6B8E] shadow-[#D65A7A];
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] hover:bg-[#128C7E] shadow-[#075E54];
+  }
+
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+}
